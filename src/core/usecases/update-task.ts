@@ -6,7 +6,7 @@ interface UpdateTaskInput {
   updates: Partial<Task>;
 }
 
-export class UpdateTaskRepository {
+export class UpdateTaskUseCase {
   constructor(private taskRepository: TaskRepository) {}
   execute(input: UpdateTaskInput): Promise<Task> {
     if (!input.id) {
