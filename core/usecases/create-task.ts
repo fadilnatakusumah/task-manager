@@ -1,5 +1,6 @@
 import { TaskStatus, Task } from "@/core/entities/Task";
 import { TaskRepository } from "@/core/ports/TaskRepository";
+import { nanoid } from "nanoid";
 
 export interface CreateTaskInput {
   title: string;
@@ -19,11 +20,17 @@ export class CreateTaskUseCase {
     // Domain decides default status
     const status = input.status ?? "todo";
 
+    const id = nanoid();
+    const now = new Date();
+
     // repository will generate id + createdAt
     return await this.taskRepository.create({
+      id,
       title: input.title,
       description: input.description,
       status,
+      createdAt: now,
+      updatedAt: now,
     });
   }
 }

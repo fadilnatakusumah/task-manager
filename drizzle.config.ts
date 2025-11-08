@@ -1,0 +1,12 @@
+import type { Config } from "drizzle-kit";
+
+export default {
+  out: "./drizzle",
+  schema: "./adapters/db/drizzle/schema.ts",
+  dialect: "postgresql",
+  verbose: true,
+  strict: true,
+  dbCredentials: {
+    url: "postgresql://postgres:postgres@localhost:5433/taskmanagerdb",
+  },
+} satisfies Config;

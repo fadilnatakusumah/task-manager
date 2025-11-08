@@ -1,7 +1,7 @@
 import { Task, TaskStatus } from "../entities/Task";
 
 export interface TaskRepository {
-  create(task: Omit<Task, "id" | "createdAt">): Promise<Task>;
+  create(task: Task): Promise<Task>;
   update(
     id: string,
     updates: Partial<Omit<Task, "id" | "createdAt">>
