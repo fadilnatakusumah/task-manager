@@ -1,5 +1,5 @@
-import { TaskStatus, Task } from "@/core/entities/Task";
-import { TaskRepository } from "@/core/ports/TaskRepository";
+import { TaskStatus, Task } from "@/src/core/entities/Task";
+import { TaskRepository } from "@/src/core/ports/TaskRepository";
 import { nanoid } from "nanoid";
 
 export interface CreateTaskInput {
