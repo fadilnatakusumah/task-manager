@@ -1,25 +1,7 @@
-import SearchInput from "@/components/customs/SearchInput";
-import {
-  InputGroup,
-  InputGroupInput,
-  InputGroupAddon,
-} from "@/components/ui/input-group";
-import { Search } from "lucide-react";
-import Image from "next/image";
 import { getTasksAction } from "./(task)/actions/getTasks";
-import {
-  use,
-  //  useActionState
-} from "react";
 
-import { createTaskAction } from "./(task)/actions/createTask";
-import { Input } from "@/components/ui/input";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
-import ListTasks from "@/components/customs/ListTasks";
 import CreateTaskForm from "@/components/customs/CreateTaskForm";
+import ListTasks from "@/components/customs/ListTasks";
 import { TaskStatus } from "@/src/core/entities/Task";
 
 export default async function Home({

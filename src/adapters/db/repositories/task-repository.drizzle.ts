@@ -1,14 +1,14 @@
 // src/adapters/db/drizzle/task-repository.drizzle.ts
-import type { Task, TaskRow, TaskStatus } from "@/src/core/entities/Task";
+import type { Task, TaskStatus } from "@/src/core/entities/Task";
 import type { TaskRepository } from "@/src/core/ports/TaskRepository";
-import { db } from "./client"; // your drizzle client
-import { tasks } from "./schema"; // drizzle table defs
 import { desc, eq, ilike, or } from "drizzle-orm";
-import { PgSelectBase, PgSelectQueryBuilder } from "drizzle-orm/pg-core";
+import { db } from "../drizzle/client"; // your drizzle client
+import { tasks } from "../drizzle/schema"; // drizzle table defs
 
 function rowToTask(row: Task): Task {
   return {
     id: row.id,
+    userId: row.userId,
     title: row.title,
     description: row.description ?? null,
     status: row.status,
@@ -32,6 +32,7 @@ export class DrizzleTaskRepository implements TaskRepository {
         status: task.status,
         createdAt: task.createdAt,
         updatedAt: task.updatedAt,
+        userId: task.userId,
       })
       .returning();
 
@@ -81,16 +82,6 @@ export class DrizzleTaskRepository implements TaskRepository {
 
     return rowToTask(deletedTask as Task);
   }
-
-  async findById(id: string): Promise<Task | null> {
-    const [task] = await this.client
-      .select()
-      .from(tasks)
-      .where(eq(tasks.id, id))
-      .limit(1);
-
-    return task ? rowToTask(task as Task) : null;
-  }
   async findAll({ status, q }: { status?: TaskStatus, q?: string }): Promise<Task[]> {
     const rowTasks = await this.client
       .select()
@@ -99,14 +90,6 @@ export class DrizzleTaskRepository implements TaskRepository {
         q ? ilike(tasks.title, `%${q}%`) : undefined
       )).orderBy(desc(tasks.createdAt));
 
-    return rowTasks.map((task) => rowToTask(task as Task));
-  }
-
-  async findByStatus(status: TaskStatus): Promise<Task[]> {
-    const rowTasks = await this.client
-      .select()
-      .from(tasks)
-      .where(eq(tasks.status, status));
     return rowTasks.map((task) => rowToTask(task as Task));
   }
 }

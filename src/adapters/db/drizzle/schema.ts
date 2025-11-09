@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 
 export const tasks = pgTable("tasks", {
@@ -8,4 +8,14 @@ export const tasks = pgTable("tasks", {
   status: text("status").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  userId: text("user_id").notNull().references(() => users.id),
+});
+
+
+export const users = pgTable("users", {
+  id: text("id").primaryKey(),
+  email: varchar("email", { length: 256 }).unique().notNull(),
+  name: varchar("name", { length: 256 }),
+  passwordHash: text("password_hash").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });

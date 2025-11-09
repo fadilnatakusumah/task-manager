@@ -21,11 +21,13 @@ export class CreateTaskUseCase {
     const status = input.status ?? "todo";
 
     const id = nanoid();
+    const userId = nanoid();
     const now = new Date();
 
     // repository will generate id + createdAt
     return await this.taskRepository.create({
       id,
+      userId,
       title: input.title,
       description: input.description ?? null,
       status,

@@ -1,4 +1,4 @@
-import { Task } from "../../entities/Task";
+import { TaskFactory } from "../../entities/Task";
 import { CreateTaskUseCase } from "./create-task";
 import { InMemoryTaskRepository } from "./tests/in-memory-task-repository";
 
@@ -8,7 +8,7 @@ describe("CreateTask use case", () => {
     const createTaskUseCase = new CreateTaskUseCase(repo);
 
 
-    const task = Task.create({
+    const task = TaskFactory.create({
       title: "hello world",
       description: "demo",
       status: "todo",
