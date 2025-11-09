@@ -7,7 +7,5 @@ export interface TaskRepository {
     updates: Partial<Omit<Task, "id" | "createdAt">>
   ): Promise<Task>;
   delete(id: string): Promise<Task>;
-  findById(id: string): Promise<Task | null>;
-  findAll(): Promise<Task[]>;
-  findByStatus(status: TaskStatus): Promise<Task[]>;
+  findAll({ status, q }: { status?: TaskStatus, q?: string }): Promise<Task[]>;
 }

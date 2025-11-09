@@ -1,7 +1,7 @@
 "use client";
 
 import { createTaskAction } from "@/app/(task)/actions/createTask";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Button } from "../ui/button";
 import { Field, FieldGroup, FieldLabel } from "../ui/field";
 import { Input } from "../ui/input";
@@ -14,18 +14,14 @@ import {
 } from "../ui/select";
 import { Textarea } from "../ui/textarea";
 
-export default function CreateTaskForm({
-  defaultValues,
-}: {
-  defaultValues?: {
-    title: string;
-    description: string;
-    status: string;
-  };
-}) {
+export default function CreateTaskForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  const [selectedStatus, setSelectedStatus] = useState("");
   async function submitAction(formData: FormData) {
+    formData.append("status", selectedStatus);
     await createTaskAction(formData);
+    formRef.current?.reset();
+    setSelectedStatus("");
   }
 
   return (
@@ -37,7 +33,12 @@ export default function CreateTaskForm({
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="title-task">Title</FieldLabel>
-          <Input id="title-task" name="title" placeholder="Title" required />
+          <Input
+            id="title-task"
+            name="title"
+            placeholder="Title of the task"
+            required
+          />
         </Field>
         <Field>
           <FieldLabel htmlFor="description-task">Description</FieldLabel>
@@ -45,15 +46,19 @@ export default function CreateTaskForm({
             name="description"
             required
             id="description-task"
-            placeholder="Description"
+            placeholder="Description of the task"
             className="resize-none"
           />
         </Field>
         <Field>
           <FieldLabel htmlFor="status-task">Status</FieldLabel>
-          <Select name="status" defaultValue="todo">
+          <Select
+            name="status"
+            onValueChange={setSelectedStatus}
+            value={selectedStatus}
+          >
             <SelectTrigger id="status-task">
-              <SelectValue placeholder="Todo" />
+              <SelectValue placeholder="Select a status" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="todo">Todo</SelectItem>

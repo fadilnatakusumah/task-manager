@@ -3,7 +3,8 @@ import type { Task, TaskRow, TaskStatus } from "@/src/core/entities/Task";
 import type { TaskRepository } from "@/src/core/ports/TaskRepository";
 import { db } from "./client"; // your drizzle client
 import { tasks } from "./schema"; // drizzle table defs
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, ilike, or } from "drizzle-orm";
+import { PgSelectBase, PgSelectQueryBuilder } from "drizzle-orm/pg-core";
 
 function rowToTask(row: Task): Task {
   return {
@@ -19,7 +20,7 @@ function rowToTask(row: Task): Task {
 }
 
 export class DrizzleTaskRepository implements TaskRepository {
-  constructor(private readonly client = db) {}
+  constructor(private readonly client = db) { }
 
   async create(task: Task): Promise<Task> {
     const [creadedTask] = await this.client
@@ -90,11 +91,14 @@ export class DrizzleTaskRepository implements TaskRepository {
 
     return task ? rowToTask(task as Task) : null;
   }
-  async findAll(): Promise<Task[]> {
+  async findAll({ status, q }: { status?: TaskStatus, q?: string }): Promise<Task[]> {
     const rowTasks = await this.client
       .select()
-      .from(tasks)
-      .orderBy(desc(tasks.createdAt));
+      .from(tasks).where(or(
+        status ? eq(tasks.status, status) : undefined,
+        q ? ilike(tasks.title, `%${q}%`) : undefined
+      )).orderBy(desc(tasks.createdAt));
+
     return rowTasks.map((task) => rowToTask(task as Task));
   }
 
@@ -105,6 +109,4 @@ export class DrizzleTaskRepository implements TaskRepository {
       .where(eq(tasks.status, status));
     return rowTasks.map((task) => rowToTask(task as Task));
   }
-
-  // implement update, delete, etc...
 }
