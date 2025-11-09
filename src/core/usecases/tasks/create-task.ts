@@ -4,12 +4,12 @@ import { nanoid } from "nanoid";
 
 export interface CreateTaskInput {
   title: string;
-  description?: string;
+  description?: string | null;
   status?: TaskStatus;
 }
 
 export class CreateTaskUseCase {
-  constructor(private taskRepository: TaskRepository) {}
+  constructor(private taskRepository: TaskRepository) { }
 
   async execute(input: CreateTaskInput): Promise<Task> {
     // Basic business rules (domain logic)
@@ -27,7 +27,7 @@ export class CreateTaskUseCase {
     return await this.taskRepository.create({
       id,
       title: input.title,
-      description: input.description,
+      description: input.description ?? null,
       status,
       createdAt: now,
       updatedAt: now,

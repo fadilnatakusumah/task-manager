@@ -10,7 +10,7 @@ function rowToTask(row: Task): Task {
   return {
     id: row.id,
     title: row.title,
-    description: row.description ?? undefined,
+    description: row.description ?? null,
     status: row.status,
     createdAt:
       row.createdAt instanceof Date ? row.createdAt : new Date(row.createdAt),

@@ -1,5 +1,5 @@
-import { Task, TaskStatus } from "../entities/Task";
-import { TaskRepository } from "../ports/TaskRepository";
+import { Task, TaskStatus } from "../../entities/Task";
+import { TaskRepository } from "../../ports/TaskRepository";
 
 export class ListTasksUseCase {
   constructor(private taskRepository: TaskRepository) { }

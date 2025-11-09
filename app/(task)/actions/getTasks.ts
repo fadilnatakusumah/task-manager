@@ -1,4 +1,4 @@
-import { taskUseCases } from "@/src/core/composition";
+import { taskUseCases } from "@/src/core/usecases/composition";
 import { Task } from "@/src/core/entities/Task";
 
 export async function getTasksAction({ status, q } = {} as Pick<Task, "status"> & { q?: string }) {

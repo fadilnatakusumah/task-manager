@@ -1,6 +1,6 @@
 "use server";
 
-import { taskUseCases } from "@/src/core/composition";
+import { taskUseCases } from "@/src/core/usecases/composition";
 import { Task } from "@/src/core/entities/Task";
 import { revalidatePath } from "next/cache";
 
