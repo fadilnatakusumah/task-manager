@@ -2,7 +2,10 @@
 
 import { taskUseCases } from "@/src/core/composition";
 import { Task } from "@/src/core/entities/Task";
+import { revalidatePath } from "next/cache";
 
 export async function deleteTaskAction({ id }: Pick<Task, "id">) {
-  return await taskUseCases.delete.execute({ id });
+  const deletedTask = await taskUseCases.delete.execute({ id });
+  revalidatePath("/");
+  return deletedTask;
 }
