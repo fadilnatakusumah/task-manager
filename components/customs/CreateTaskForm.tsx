@@ -1,7 +1,9 @@
 "use client";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 import { createTaskAction } from "@/app/(task)/actions/createTask";
-import { useEffect, useRef, useState } from "react";
 import { Button } from "../ui/button";
 import { Field, FieldGroup, FieldLabel } from "../ui/field";
 import { Input } from "../ui/input";
@@ -13,17 +15,16 @@ import {
   SelectValue,
 } from "../ui/select";
 import { Textarea } from "../ui/textarea";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
 
 export default function CreateTaskForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [selectedStatus, setSelectedStatus] = useState("");
   const router = useRouter();
 
-  const { data } = useSession();
-  console.log("🚀 ~ CreateTaskForm ~ data:", data);
+  const { status, data } = useSession();
+
   async function submitAction(formData: FormData) {
+    formData.append("status", selectedStatus);
     formData.append("status", selectedStatus);
     await createTaskAction(formData);
     formRef.current?.reset();
@@ -31,7 +32,8 @@ export default function CreateTaskForm() {
   }
 
   useEffect(() => {
-    console.log("🚀 ~ CreateTaskForm ~ data:", data);
+    if (status === "loading") return;
+
     if (!data) {
       router.push("/auth");
     }

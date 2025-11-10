@@ -1,7 +1,8 @@
 // src/adapters/db/drizzle/task-repository.drizzle.ts
+import { getCurrentUserSession } from "@/lib/auth";
 import type { Task, TaskStatus } from "@/src/core/entities/Task";
 import type { TaskRepository } from "@/src/core/ports/TaskRepository";
-import { desc, eq, ilike, or } from "drizzle-orm";
+import { and, desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "../drizzle/client"; // your drizzle client
 import { tasks } from "../drizzle/schema"; // drizzle table defs
 
@@ -23,6 +24,7 @@ export class DrizzleTaskRepository implements TaskRepository {
   constructor(private readonly client = db) { }
 
   async create(task: Task): Promise<Task> {
+
     const [creadedTask] = await this.client
       .insert(tasks)
       .values({
@@ -83,12 +85,17 @@ export class DrizzleTaskRepository implements TaskRepository {
     return rowToTask(deletedTask as Task);
   }
   async findAll({ status, q }: { status?: TaskStatus, q?: string }): Promise<Task[]> {
+    const user = await getCurrentUserSession();
+    if (user === null) return [];
+
     const rowTasks = await this.client
       .select()
-      .from(tasks).where(or(
-        status ? eq(tasks.status, status) : undefined,
-        q ? ilike(tasks.title, `%${q}%`) : undefined
-      )).orderBy(desc(tasks.createdAt));
+      .from(tasks).where(and(
+        eq(tasks.userId, user!.id),
+        or(
+          status ? eq(tasks.status, status) : undefined,
+          q ? ilike(tasks.title, `%${q}%`) : undefined
+        ))).orderBy(desc(tasks.createdAt));
 
     return rowTasks.map((task) => rowToTask(task as Task));
   }

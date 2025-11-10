@@ -1,4 +1,5 @@
-import { TaskStatus, Task } from "@/src/core/entities/Task";
+import { getCurrentUserSession } from "@/lib/auth";
+import { Task, TaskStatus } from "@/src/core/entities/Task";
 import { TaskRepository } from "@/src/core/ports/TaskRepository";
 import { nanoid } from "nanoid";
 
@@ -12,6 +13,8 @@ export class CreateTaskUseCase {
   constructor(private taskRepository: TaskRepository) { }
 
   async execute(input: CreateTaskInput): Promise<Task> {
+    const user = await getCurrentUserSession();
+
     // Basic business rules (domain logic)
     if (!input.title || input.title.trim().length === 0) {
       throw new Error("Title is required");
@@ -21,13 +24,12 @@ export class CreateTaskUseCase {
     const status = input.status ?? "todo";
 
     const id = nanoid();
-    const userId = nanoid();
     const now = new Date();
 
     // repository will generate id + createdAt
     return await this.taskRepository.create({
       id,
-      userId,
+      userId: user!.id,
       title: input.title,
       description: input.description ?? null,
       status,

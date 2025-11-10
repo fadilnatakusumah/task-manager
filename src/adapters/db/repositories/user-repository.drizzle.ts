@@ -1,9 +1,9 @@
 // src/adapters/db/drizzle/task-repository.drizzle.ts
 import { User } from "@/src/core/entities/User";
 import { UserRepository } from "@/src/core/ports/TaskRepository";
-import { eq, getTableColumns } from "drizzle-orm";
-import { nanoid } from "nanoid";
 import bcrypt from "bcrypt";
+import { eq } from "drizzle-orm";
+import { nanoid } from "nanoid";
 import { db } from "../drizzle/client"; // your drizzle client
 import { users } from "../drizzle/schema"; // drizzle table defs
 
@@ -24,11 +24,8 @@ export class DrizzleUserRepository implements UserRepository {
     return rest as User;
   }
 
-
-
   async findByEmail(email: string): Promise<User | null> {
-    const { passwordHash, ...rest } = getTableColumns(users);
-    const [user] = await this.client.select(rest).from(users).where(eq(users.email, email)).limit(1);
+    const [user] = await this.client.select().from(users).where(eq(users.email, email)).limit(1);
     return user as User || null;
   }
 }
