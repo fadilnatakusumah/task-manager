@@ -1,7 +1,7 @@
 // src/adapters/db/drizzle/task-repository.drizzle.ts
 import { getCurrentUserSession } from "@/lib/auth";
 import type { Task, TaskStatus } from "@/src/core/entities/Task";
-import type { TaskRepository } from "@/src/core/ports/TaskRepository";
+import type { TaskRepository } from "@/src/core/ports/repositories-interface";
 import { and, desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "../drizzle/client"; // your drizzle client
 import { tasks } from "../drizzle/schema"; // drizzle table defs

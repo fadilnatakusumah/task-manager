@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth";
 import { Task, TaskStatus } from "../../entities/Task";
-import { TaskRepository } from "../../ports/TaskRepository";
+import { TaskRepository } from "../../ports/repositories-interface";
 import { auth } from "@/app/api/auth/[...nextauth]/route";
 import { getCurrentUserSession } from "@/lib/auth";
 

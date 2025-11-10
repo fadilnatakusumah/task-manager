@@ -1,6 +1,6 @@
 // This is a mock implementation of the TaskRepository Drizzle adapter
 import { Task, TaskStatus } from "../../../entities/Task";
-import { TaskRepository } from "../../../ports/TaskRepository";
+import { TaskRepository } from "../../../ports/repositories-interface";
 
 export class InMemoryTaskRepository implements TaskRepository {
   private tasks: Task[] = [];

@@ -1,4 +1,4 @@
-import { UserRepository } from "../../ports/TaskRepository";
+import { UserRepository } from "../../ports/repositories-interface";
 
 export class SignUpUseCase {
   constructor(private readonly userRepository: UserRepository) { }

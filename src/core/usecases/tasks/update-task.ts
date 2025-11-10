@@ -1,5 +1,5 @@
 import { Task } from "../../entities/Task";
-import { TaskRepository } from "../../ports/TaskRepository";
+import { TaskRepository } from "../../ports/repositories-interface";
 
 interface UpdateTaskInput {
   id: string;

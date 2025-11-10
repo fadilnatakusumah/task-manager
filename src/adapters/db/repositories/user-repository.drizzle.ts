@@ -1,6 +1,6 @@
 // src/adapters/db/drizzle/task-repository.drizzle.ts
 import { User } from "@/src/core/entities/User";
-import { UserRepository } from "@/src/core/ports/TaskRepository";
+import { UserRepository } from "@/src/core/ports/repositories-interface";
 import bcrypt from "bcrypt";
 import { eq } from "drizzle-orm";
 import { nanoid } from "nanoid";

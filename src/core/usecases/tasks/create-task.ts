@@ -1,6 +1,6 @@
 import { getCurrentUserSession } from "@/lib/auth";
 import { Task, TaskStatus } from "@/src/core/entities/Task";
-import { TaskRepository } from "@/src/core/ports/TaskRepository";
+import { TaskRepository } from "@/src/core/ports/repositories-interface";
 import { nanoid } from "nanoid";
 
 export interface CreateTaskInput {
