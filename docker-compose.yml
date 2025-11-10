@@ -1,0 +1,32 @@
+services:
+  task-manager-db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: taskmanagerdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  task-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - task-manager-db
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@task-manager-db:5432/taskmanagerdb"
+      CI: "true"
+    volumes:
+      - .:/app
+      - task-manager-node-modules:/app/node_modules
+    command: sh -c "[ -f .env ] || cp .env.example .env && pnpm install && sleep 5 && pnpm drizzle-kit generate && pnpm drizzle-kit migrate && pnpm run dev"
+
+volumes:
+  postgres_data:
+  task-manager-node-modules:

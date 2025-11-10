@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "../ui/select";
 import { Textarea } from "../ui/textarea";
+import { toast } from "sonner";
 
 export default function CreateTaskForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -29,6 +30,9 @@ export default function CreateTaskForm() {
     await createTaskAction(formData);
     formRef.current?.reset();
     setSelectedStatus("");
+    toast.success("Task created", {
+      position: "top-center",
+    });
   }
 
   useEffect(() => {

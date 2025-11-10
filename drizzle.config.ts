@@ -7,6 +7,8 @@ export default {
   verbose: true,
   strict: true,
   dbCredentials: {
-    url: "postgresql://postgres:postgres@localhost:5433/taskmanagerdb",
+    url:
+      process.env.DATABASE_URL ||
+      "postgresql://postgres:postgres@localhost:5433/taskmanagerdb",
   },
 } satisfies Config;
